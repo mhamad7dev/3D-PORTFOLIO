@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 
 type Props = {
@@ -9,21 +9,29 @@ type Props = {
   children: React.ReactNode;
 };
 
-// Click → copy to clipboard + show a small toast. If the Clipboard API is
-// unavailable (rare; older Safari without HTTPS) we fall back to mailto so
-// the user still gets somewhere useful.
 export default function CopyEmail({ email, className, children }: Props) {
-  const [show, setShow] = useState(false);
+  const [status, setStatus] = useState<"copied" | "failed" | null>(null);
+  const timeoutRef = useRef<number | null>(null);
   const { t } = useLanguage();
+
+  useEffect(
+    () => () => {
+      if (timeoutRef.current !== null) {
+        window.clearTimeout(timeoutRef.current);
+      }
+    },
+    []
+  );
 
   const handleClick = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setShow(true);
-      window.setTimeout(() => setShow(false), 1800);
+      setStatus("copied");
     } catch {
-      window.location.href = `mailto:${email}`;
+      setStatus("failed");
     }
+    if (timeoutRef.current !== null) window.clearTimeout(timeoutRef.current);
+    timeoutRef.current = window.setTimeout(() => setStatus(null), 2400);
   };
 
   return (
@@ -37,8 +45,17 @@ export default function CopyEmail({ email, className, children }: Props) {
       >
         {children}
       </button>
-      <div className="toast" data-show={show} role="status" aria-live="polite">
-        {t("contact.emailToast")} · {email}
+      <div
+        className="toast"
+        data-show={status !== null}
+        role="status"
+        aria-live="polite"
+      >
+        {status === "copied"
+          ? `${t("contact.emailToast")} · ${email}`
+          : status === "failed"
+            ? t("contact.emailCopyFailed")
+            : null}
       </div>
     </>
   );

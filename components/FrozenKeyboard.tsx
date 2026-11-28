@@ -121,6 +121,11 @@ const SECTION_STATES: Record<string, KeyboardState> = {
   },
 };
 
+const HERO_RTL_STATE: KeyboardState = {
+  ...SECTION_STATES.hero,
+  posX: -1.5,
+};
+
 // Mobile lives in the hero only (the canvas scrolls away with it), so there is
 // no per-section choreography — the keyboard sits centered with a permanent
 // cinematic idle swing and reacts to taps instead of hover.
@@ -461,14 +466,26 @@ function Keycap({
 
   useFrame((state) => {
     if (!pressRef.current) return;
+    const isHighlighted =
+      highlightsRef.current?.has(icon.slug) ?? false;
+    const isContact = activeSectionRef.current === "contact";
+    if (
+      !hovered &&
+      !isHighlighted &&
+      !isContact &&
+      liftAmp.current < 0.001 &&
+      contactAmp.current < 0.001 &&
+      Math.abs(pressY.current) < 0.001
+    ) {
+      return;
+    }
+
     const pressed = hovered ? -PRESS_DEPTH : 0;
     const t = state.clock.elapsedTime;
 
     // Project wave: 1 while this key's slug is in the active section's
     // highlights, fading out when it leaves. Produces the synchronised
     // travelling bounce on project sections.
-    const isHighlighted =
-      highlightsRef.current?.has(icon.slug) ?? false;
     liftAmp.current = THREE.MathUtils.lerp(
       liftAmp.current,
       isHighlighted ? 1 : 0,
@@ -481,7 +498,6 @@ function Keycap({
     // a thresholded sine so every key spends most of its time at rest and
     // only jumps briefly when its sine crosses the threshold — creates the
     // Naresh-style "random keys popping" effect without anything global.
-    const isContact = activeSectionRef.current === "contact";
     contactAmp.current = THREE.MathUtils.lerp(
       contactAmp.current,
       isContact ? 1 : 0,
@@ -589,7 +605,7 @@ function Keyboard({ mobile }: { mobile: boolean }) {
   const ref = useRef<THREE.Group>(null);
   const isMobile = mobile;
   const { palette } = useSeason();
-  const { t } = useLanguage();
+  const { t, lang } = useLanguage();
   const [activeSection, activeSectionRef, highlightsRef] = useActiveSection();
   const [hoveredKey, setHoveredKey] = useState<string | null>(null);
   // Mutable holders for the smoothed target — kept off React state so
@@ -634,9 +650,12 @@ function Keyboard({ mobile }: { mobile: boolean }) {
   useFrame((state, delta) => {
     if (!ref.current) return;
     const t = state.clock.elapsedTime;
+    const section = activeSectionRef.current;
     const target = mobile
       ? MOBILE_STATE
-      : SECTION_STATES[activeSectionRef.current] ?? SECTION_STATES.hero;
+      : section === "hero" && lang === "ar"
+        ? HERO_RTL_STATE
+        : SECTION_STATES[section] ?? SECTION_STATES.hero;
     // Frame-rate-independent lerp: ~0.06 per 16ms tick = a satisfying ease.
     const k = 1 - Math.pow(0.001, delta);
     const c = current.current;
@@ -825,7 +844,7 @@ export default function FrozenKeyboard({
           ? { position: [0, 2.0, 9.0], fov: 26 }
           : { position: [1.5, 3.6, 11], fov: 22 }
       }
-      dpr={mobile ? [1, 1.5] : [1, 2]}
+      dpr={[1, 1.25]}
       gl={{
         antialias: true,
         alpha: true,

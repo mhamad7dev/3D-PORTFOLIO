@@ -1,168 +1,186 @@
 // Minimal i18n layer: a single dictionary keyed by dot-path, with each leaf
-// carrying both the ES and EN copy. Consumers read via `useLanguage().t()`
-// which resolves the path for the active language. Keeping it flat and
-// co-located (rather than adding a dependency like next-intl) keeps the
-// project tiny and makes the strings easy to audit.
-export type Lang = "es" | "en";
+// carrying both the Arabic and English copy.
+export type Lang = "ar" | "en";
 
-export const LANGUAGES: Lang[] = ["es", "en"];
-export const DEFAULT_LANG: Lang = "es";
+export const LANGUAGES: Lang[] = ["ar", "en"];
+export const DEFAULT_LANG: Lang = "ar";
 
 type Leaf = Record<Lang, string>;
 type Node = Leaf | { [key: string]: Node };
 
 function isLeaf(node: Node): node is Leaf {
-  return typeof (node as Leaf).es === "string";
+  return typeof (node as Leaf).ar === "string";
 }
 
 export const DICT = {
   picker: {
-    season: { es: "Estación", en: "Season" },
-    language: { es: "Idioma", en: "Language" },
+    season: { ar: "الموسم", en: "Season" },
+    language: { ar: "اللغة", en: "Language" },
+  },
+  accessibility: {
+    reduceMotion: {
+      ar: "تقليل الحركة",
+      en: "Reduce motion",
+    },
   },
   seasons: {
-    spring: { es: "Primavera", en: "Spring" },
-    summer: { es: "Verano", en: "Summer" },
-    autumn: { es: "Otoño", en: "Autumn" },
-    winter: { es: "Invierno", en: "Winter" },
+    spring: { ar: "الربيع", en: "Spring" },
+    summer: { ar: "الصيف", en: "Summer" },
+    autumn: { ar: "الخريف", en: "Autumn" },
+    winter: { ar: "الشتاء", en: "Winter" },
   },
   nav: {
-    aria: { es: "Secciones", en: "Sections" },
-    home: { es: "Inicio", en: "Home" },
-    stack: { es: "Stack", en: "Stack" },
-    experience: { es: "Experiencia", en: "Experience" },
-    project: { es: "Proyecto", en: "Project" },
-    contact: { es: "Contacto", en: "Contact" },
+    aria: { ar: "الأقسام", en: "Sections" },
+    home: { ar: "الرئيسية", en: "Home" },
+    stack: { ar: "التقنيات", en: "Tech stack" },
+    about: { ar: "من أنا", en: "About me" },
+    project: { ar: "مشروع", en: "Project" },
+    contact: { ar: "تواصل معي", en: "Contact" },
   },
   header: {
     availability: {
-      es: "Open to opportunities",
-      en: "Open to opportunities",
+      ar: "أتعلم تطوير الواجهة الخلفية",
+      en: "Learning back-end development",
     },
   },
   hero: {
-    greeting: { es: "Hola, soy", en: "Hi, I am" },
+    greeting: { ar: "مرحباً، أنا", en: "Hi, I am" },
     roleLine: {
-      es: "Software Engineer & Tech Lead.",
-      en: "Software Engineer & Tech Lead.",
+      ar: "مطور واجهات أمامية.",
+      en: "Front-end developer.",
     },
     tagline: {
-      es: "Especializado en ERPs y aplicaciones full-stack para empresas.",
-      en: "Specialised in ERPs and full-stack apps for businesses.",
+      ar: "أتعلم حالياً تطوير الواجهات الخلفية.",
+      en: "Currently learning Back-end Development.",
     },
-    cv: { es: "Descargar CV", en: "Download CV" },
-    hire: { es: "Contactarme", en: "Contact me" },
-    scroll: { es: "Scroll para explorar", en: "Scroll to explore" },
+    cv: { ar: "تحميل السيرة الذاتية", en: "Download CV" },
+    hire: { ar: "تواصل معي", en: "Contact me" },
+    scroll: { ar: "مرر لاستكشاف الموقع", en: "Scroll to explore" },
     keysHint: {
-      es: "· hover sobre las teclas",
+      ar: "· مرر المؤشر فوق المفاتيح",
       en: "· hover over the keys",
     },
   },
   stack: {
-    title: { es: "Tech Stack", en: "Tech Stack" },
+    title: { ar: "التقنيات", en: "Tech Stack" },
     hint: {
-      es: "(hint: pasa el ratón por una tecla)",
+      ar: "(مرر المؤشر فوق أحد المفاتيح)",
       en: "(hint: hover over a key)",
     },
     hintMobile: {
-      es: "Las herramientas con las que construyo.",
+      ar: "الأدوات التي أستخدمها في تطوير الويب.",
       en: "The tools I build with.",
     },
   },
-  experience: {
-    title: { es: "Experience", en: "Experience" },
+  about: {
+    title: { ar: "من أنا", en: "About me" },
     subtitle: {
-      es: "Mi trayectoria profesional.",
-      en: "My professional journey.",
+      ar: "مطور ويب أتعلم وأتطور باستمرار.",
+      en: "A web developer who is always learning.",
+    },
+    role: {
+      ar: "مطور واجهات أمامية · أتعلم الواجهات الخلفية",
+      en: "Front-end developer · Learning Back-end",
+    },
+    bio: {
+      ar: "مرحباً! أنا محمد عادل، مصمم ومطور ويب طموح أتعلم شيئاً جديداً كل يوم. أستخدم HTML5 لبناء هيكل المواقع، وCSS لتنسيقها، وJavaScript لإضافة التفاعلات والعناصر الديناميكية. أتعلم حالياً أيضاً كيف تعمل الخوادم، وأطمح لأن أصبح مبرمجاً متمكناً.",
+      en: "Hello! I'm Mohamed Adel, an ambitious web designer and developer who learns something new every day. I use HTML5 for website structure, CSS for styling, and JavaScript to add interactive, dynamic elements. I'm also currently learning how servers work, and I aspire to become a highly skilled programmer.",
     },
   },
   projects: {
-    kicker: { es: "proyecto", en: "project" },
-    viewMore: { es: "Ver más", en: "View more" },
-    openSite: { es: "Abrir sitio", en: "Visit site" },
-    viewCode: { es: "Ver código", en: "View code" },
-    close: { es: "Cerrar", en: "Close" },
-    stackLabel: { es: "Stack", en: "Stack" },
-    overview: { es: "Resumen", en: "Overview" },
+    kicker: { ar: "مشروع", en: "Project" },
+    viewMore: { ar: "اعرف المزيد", en: "View more" },
+    openSite: { ar: "زيارة الموقع", en: "Visit site" },
+    viewCode: { ar: "مستودع الكود", en: "Source code" },
+    viewServerCode: { ar: "كود الخادم", en: "Server source code" },
+    close: { ar: "إغلاق", en: "Close" },
+    stackLabel: { ar: "التقنيات المستخدمة", en: "Technologies" },
+    overview: { ar: "نبذة", en: "Overview" },
+    featuresTitle: { ar: "أبرز الميزات", en: "Key features" },
   },
   contact: {
-    kicker: { es: "contacto", en: "contact" },
-    title: { es: "¿Hablamos?", en: "Let's talk?" },
+    kicker: { ar: "تواصل", en: "Contact" },
+    title: { ar: "لنتحدث؟", en: "Let's talk?" },
     body: {
-      es: "Si lo que has visto te interesa, el teclado ya está listo para recibir el primer mensaje.",
-      en: "If what you've seen interests you, the keyboard is ready for the first message.",
+      ar: "هل لديك فكرة أو ترغب بالتواصل؟ يمكنك مراسلتي عبر البريد الإلكتروني أو إنستغرام أو تيليجرام.",
+      en: "Have an idea or want to get in touch? Reach me by email, Instagram, or Telegram.",
     },
-    copyEmail: { es: "Copiar email", en: "Copy email" },
-    openMail: { es: "Abrir mail", en: "Open mailto" },
-    github: { es: "GitHub", en: "GitHub" },
-    linkedin: { es: "LinkedIn", en: "LinkedIn" },
-    emailToast: { es: "Email copiado", en: "Email copied" },
+    github: { ar: "حساب GitHub", en: "GitHub" },
+    instagram: { ar: "إنستغرام", en: "Instagram" },
+    telegram: { ar: "تيليجرام", en: "Telegram" },
+    email: { ar: "البريد الإلكتروني", en: "Email" },
+    copyEmail: { ar: "نسخ البريد", en: "Copy email" },
+    emailToast: { ar: "تم نسخ البريد", en: "Email copied" },
+    emailCopyFailed: {
+      ar: "تعذر نسخ البريد. استخدم رابط البريد الإلكتروني.",
+      en: "Couldn't copy the email. Use the email link instead.",
+    },
     footer: {
-      es: "© 2026 Txema Albero. Todos los derechos reservados.",
-      en: "© 2026 Txema Albero. All rights reserved.",
+      ar: "© 2026 محمد عادل. جميع الحقوق محفوظة.",
+      en: "© 2026 Mohamed Adel. All rights reserved.",
     },
   },
   keyboard: {
     taglines: {
       javascript: {
-        es: "Donde empezó todo. Sigue aquí, sigue mandando.",
-        en: "Where it all started. Still here, still in charge.",
-      },
-      typescript: {
-        es: "Mismo JS, con cinturón de seguridad.",
-        en: "Same JS, with a seatbelt.",
+        ar: "لإضافة التفاعلات والسلوك الديناميكي إلى المواقع.",
+        en: "Interactivity and dynamic behaviour for the web.",
       },
       html5: {
-        es: "Los huesos de cualquier página.",
-        en: "The bones of any page.",
+        ar: "لبناء الهيكل المنظم والدلالي لصفحات الويب.",
+        en: "The semantic structure of every page.",
       },
       css: {
-        es: "El detalle que separa lo bueno de lo bonito.",
-        en: "What separates good from beautiful.",
+        ar: "لتنسيق المواقع وتصميمها لتناسب مختلف الشاشات.",
+        en: "Styling, layout, and adapting to each screen.",
       },
       tailwindcss: {
-        es: "Utility-first. Diseño en el HTML.",
-        en: "Utility-first. Design inside the HTML.",
-      },
-      python: {
-        es: "Se lee como inglés, escala como cohete.",
-        en: "Reads like English, scales like a rocket.",
-      },
-      react: {
-        es: "Componentes, componentes, componentes.",
-        en: "Components, components, components.",
-      },
-      nextdotjs: {
-        es: "React adulto: routing, SSR, edge.",
-        en: "React all grown up: routing, SSR, edge.",
-      },
-      vuedotjs: {
-        es: "El frontend más relajado.",
-        en: "The most relaxed frontend.",
+        ar: "أدوات مساعدة لبناء الواجهات بسرعة.",
+        en: "Utility classes for building interfaces efficiently.",
       },
       nodedotjs: {
-        es: "JavaScript en el servidor.",
-        en: "JavaScript on the server.",
+        ar: "تشغيل JavaScript على الخادم أيضاً.",
+        en: "JavaScript can run on the server too.",
       },
-      php: {
-        es: "Mueve más web de la que crees.",
-        en: "Runs more of the web than you think.",
+      chartdotjs: {
+        ar: "لإنشاء رسوم بيانية واضحة لعرض البيانات.",
+        en: "Clear charts for visualising data.",
       },
-      odoo: {
-        es: "ERP que no hace llorar.",
-        en: "ERP that doesn't make you cry.",
+      fontawesome: {
+        ar: "أيقونات تضيف لمسة مميزة إلى الواجهة.",
+        en: "Icons that add personality to an interface.",
       },
-      postgresql: {
-        es: "La base de datos aburrida que siempre funciona.",
-        en: "The boring database that always works.",
+      googlefonts: {
+        ar: "خطوط ويب لإكمال التصميم.",
+        en: "Web fonts to complete the design.",
       },
-      docker: {
-        es: "Igual en mi máquina, igual en producción.",
-        en: "Same on my machine, same in production.",
+      github: {
+        ar: "مشاريعي ومستودعات الكود الخاصة بها.",
+        en: "My projects and their source code.",
       },
       git: {
-        es: "Historia y máquina del tiempo del código.",
-        en: "History and a time machine for your code.",
+        ar: "إدارة إصدارات الكود وتتبع التغييرات.",
+        en: "Version control for code.",
+      },
+      openmeteo: {
+        ar: "واجهة مجانية لبيانات الطقس وجودة الهواء.",
+        en: "A free weather API with air-quality data.",
+      },
+      responsive: {
+        ar: "واجهات تتكيف مع مختلف الأجهزة.",
+        en: "Interfaces that adapt to every device.",
+      },
+      webdesign: {
+        ar: "تصميم وتطوير تجارب الويب.",
+        en: "Designing and building web experiences.",
+      },
+      apiintegration: {
+        ar: "ربط المواقع ببيانات الخدمات الخارجية.",
+        en: "Connecting websites to data from external services.",
+      },
+      backendlearning: {
+        ar: "أتعلم كيف تعمل الخوادم.",
+        en: "Learning how servers work.",
       },
     },
   },
@@ -177,6 +195,6 @@ export function translate(path: string, lang: Lang): string {
     ref = (ref as { [key: string]: Node })[p];
     if (ref === undefined) return path;
   }
-  if (isLeaf(ref)) return ref[lang] ?? ref.es ?? path;
+  if (isLeaf(ref)) return ref[lang] ?? ref.ar ?? path;
   return path;
 }

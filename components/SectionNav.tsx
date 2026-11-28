@@ -15,11 +15,10 @@ export default function SectionNav() {
   const SECTIONS = [
     { id: "hero", label: t("nav.home") },
     { id: "stack", label: t("nav.stack") },
-    { id: "experience", label: t("nav.experience") },
+    { id: "experience", label: t("nav.about") },
     { id: "project1", label: `${t("nav.project")} 01` },
     { id: "project2", label: `${t("nav.project")} 02` },
     { id: "project3", label: `${t("nav.project")} 03` },
-    { id: "project4", label: `${t("nav.project")} 04` },
     { id: "contact", label: t("nav.contact") },
   ];
 
@@ -31,7 +30,6 @@ export default function SectionNav() {
       "project1",
       "project2",
       "project3",
-      "project4",
       "contact",
     ];
     const els = ids.map((id) =>

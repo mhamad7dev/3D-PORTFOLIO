@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useReducedMotion } from "@/components/ReducedMotionProvider";
 
 // Soft "ice halo" cursor: the native cursor stays visible, and a faint cold
 // glow lerps after it as ambient theming. On interactive elements the halo
@@ -8,8 +9,10 @@ import { useEffect, useRef } from "react";
 // Disabled on touch devices.
 export default function CustomCursor() {
   const haloRef = useRef<HTMLDivElement>(null);
+  const { enabled: reducedMotion } = useReducedMotion();
 
   useEffect(() => {
+    if (reducedMotion) return;
     if (typeof window === "undefined") return;
     if (window.matchMedia("(hover: none)").matches) return;
 
@@ -31,6 +34,7 @@ export default function CustomCursor() {
         visible = true;
         halo.style.opacity = "1";
       }
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
     const onOver = (e: MouseEvent) => {
@@ -51,24 +55,28 @@ export default function CustomCursor() {
     };
 
     const tick = () => {
-      hx += (mx - hx) * 0.18;
-      hy += (my - hy) * 0.18;
+      raf = 0;
+      const dx = mx - hx;
+      const dy = my - hy;
+      hx += dx * 0.4;
+      hy += dy * 0.4;
       halo.style.transform = `translate3d(${hx}px, ${hy}px, 0) translate(-50%, -50%)`;
-      raf = requestAnimationFrame(tick);
+      if (Math.abs(dx) > 0.25 || Math.abs(dy) > 0.25) {
+        raf = requestAnimationFrame(tick);
+      }
     };
 
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseover", onOver);
     document.addEventListener("mouseleave", onLeave);
-    raf = requestAnimationFrame(tick);
 
     return () => {
-      cancelAnimationFrame(raf);
+      if (raf) cancelAnimationFrame(raf);
       window.removeEventListener("mousemove", onMove);
       window.removeEventListener("mouseover", onOver);
       document.removeEventListener("mouseleave", onLeave);
     };
-  }, []);
+  }, [reducedMotion]);
 
-  return <div ref={haloRef} className="cursor-halo" aria-hidden />;
+  return reducedMotion ? null : <div ref={haloRef} className="cursor-halo" aria-hidden />;
 }

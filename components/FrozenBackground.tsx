@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useSeason } from "@/components/SeasonProvider";
+import { useReducedMotion } from "@/components/ReducedMotionProvider";
 
 // Palette particle colours are authored as "rgba(r, g, b, a)". We want to
 // paint each flake at its own per-flake alpha, so we strip the authored
@@ -23,6 +24,7 @@ function particleRgba(base: string, alpha: number): string {
 export default function FrozenBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const { palette } = useSeason();
+  const { enabled: reducedMotion } = useReducedMotion();
   const particleColor = palette.particle;
   const haloColor = palette.particleHalo;
 
@@ -44,7 +46,8 @@ export default function FrozenBackground() {
       vx: number;
       phase: number;
       amp: number;
-      alpha: number;
+      fill: string;
+      haloFill: string;
     };
 
     let flakes: Flake[] = [];
@@ -57,6 +60,7 @@ export default function FrozenBackground() {
 
     const makeFlake = (initial: boolean): Flake => {
       const r = 0.5 + Math.pow(Math.random(), 2.2) * 2.4;
+      const alpha = 0.25 + Math.random() * 0.55;
       return {
         x: Math.random() * w,
         y: initial ? Math.random() * h : -10,
@@ -65,7 +69,8 @@ export default function FrozenBackground() {
         vx: (Math.random() - 0.5) * 0.15,
         phase: Math.random() * Math.PI * 2,
         amp: 0.5 + Math.random() * 1.4,
-        alpha: 0.25 + Math.random() * 0.55,
+        fill: particleRgba(particleColor, alpha),
+        haloFill: particleRgba(haloColor, alpha * 0.2),
       };
     };
 
@@ -132,20 +137,20 @@ export default function FrozenBackground() {
         const py = f.y - ty * 12 * depth;
 
         ctx.beginPath();
-        ctx.fillStyle = particleRgba(particleColor, f.alpha);
+        ctx.fillStyle = f.fill;
         ctx.arc(px, py, f.r, 0, Math.PI * 2);
         ctx.fill();
 
         // Soft halo on the larger flakes.
         if (f.r > 1.6) {
           ctx.beginPath();
-          ctx.fillStyle = particleRgba(haloColor, f.alpha * 0.2);
+          ctx.fillStyle = f.haloFill;
           ctx.arc(px, py, f.r * 3, 0, Math.PI * 2);
           ctx.fill();
         }
       }
 
-      if (running) raf = requestAnimationFrame(draw);
+      if (running && !reducedMotion) raf = requestAnimationFrame(draw);
     };
     raf = requestAnimationFrame(draw);
 
@@ -155,7 +160,7 @@ export default function FrozenBackground() {
       window.removeEventListener("mousemove", onMove);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, [particleColor, haloColor]);
+  }, [particleColor, haloColor, reducedMotion]);
 
   return (
     <div

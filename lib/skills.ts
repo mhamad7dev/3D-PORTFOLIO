@@ -1,19 +1,14 @@
 import {
+  siChartdotjs,
   siCss,
-  siDocker,
   siGit,
+  siGithub,
+  siGooglefonts,
+  siFontawesome,
   siHtml5,
   siJavascript,
-  siNextdotjs,
   siNodedotjs,
-  siOdoo,
-  siPhp,
-  siPostgresql,
-  siPython,
-  siReact,
   siTailwindcss,
-  siTypescript,
-  siVuedotjs,
 } from "simple-icons";
 
 export type SkillIcon = {
@@ -28,9 +23,15 @@ export type SkillIcon = {
 // hover-driven keyboard interaction. Taglines live in the i18n dictionary
 // under `keyboard.taglines.<slug>`.
 export const SKILLS_GRID: readonly (readonly SkillIcon[])[] = [
-  [siJavascript, siTypescript, siHtml5, siCss, siTailwindcss],
-  [siPython, siReact, siNextdotjs, siVuedotjs, siNodedotjs],
-  [siPhp, siOdoo, siPostgresql, siDocker, siGit],
+  [siHtml5, siCss, siJavascript, siTailwindcss, siNodedotjs],
+  [siChartdotjs, siFontawesome, siGooglefonts, siGithub, siGit],
+  [
+    { ...siNodedotjs, title: "Open-Meteo API", slug: "openmeteo" },
+    { ...siCss, title: "Responsive Design", slug: "responsive" },
+    { ...siHtml5, title: "Web Design", slug: "webdesign" },
+    { ...siJavascript, title: "API Integration", slug: "apiintegration" },
+    { ...siNodedotjs, title: "Back-end Learning", slug: "backendlearning" },
+  ],
 ] as const;
 
 export const SKILLS_FLAT: readonly SkillIcon[] = SKILLS_GRID.flat();

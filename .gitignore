@@ -41,6 +41,7 @@ yarn-error.log*
 next-env.d.ts
 
 # AI tooling & local work notes — never commit
+.tsupgrader/
 .claude/
 .agents/
 .cursor/

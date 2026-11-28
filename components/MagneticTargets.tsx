@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { useReducedMotion } from "@/components/ReducedMotionProvider";
 
 // Mounts once at the root and gives every element marked with
 // `data-magnetic` a soft pull toward the cursor when hovered. We attach
@@ -9,7 +10,10 @@ import { useEffect } from "react";
 // CSS variables that the .frost-btn / .frost-icon styles already
 // compose with their hover transform, so we never fight Tailwind.
 export default function MagneticTargets() {
+  const { enabled: reducedMotion } = useReducedMotion();
+
   useEffect(() => {
+    if (reducedMotion) return;
     if (typeof window === "undefined") return;
     if (window.matchMedia("(hover: none)").matches) return;
 
@@ -69,7 +73,7 @@ export default function MagneticTargets() {
     return () => {
       for (const c of cleanups) c();
     };
-  }, []);
+  }, [reducedMotion]);
 
   return null;
 }

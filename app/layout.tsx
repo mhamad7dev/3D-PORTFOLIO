@@ -11,6 +11,9 @@ import SeasonProvider, {
 import LanguageProvider, {
   LANG_BOOT_SCRIPT,
 } from "@/components/LanguageProvider";
+import ReducedMotionProvider, {
+  REDUCED_MOTION_BOOT_SCRIPT,
+} from "@/components/ReducedMotionProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,22 +26,20 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Txema Albero — Software Engineer & Tech Lead",
+  title: "Mohamed Adel — Front-end Developer",
   description:
-    "Portfolio inmersivo de Txema Albero — Software Engineer / Tech Lead. Experiencias web 3D con Next.js y React Three Fiber.",
-  authors: [{ name: "Txema Albero" }],
+    "Mohamed Adel's web developer portfolio, featuring web projects built with HTML, CSS, JavaScript, and Node.js.",
+  authors: [{ name: "Mohamed Adel" }],
   openGraph: {
-    title: "Txema Albero — Software Engineer & Tech Lead",
-    description:
-      "Portfolio inmersivo con escena 3D interactiva. Next.js, React Three Fiber, GLSL.",
+    title: "Mohamed Adel — Front-end Developer",
+    description: "Web developer portfolio and selected projects by Mohamed Adel.",
     type: "website",
-    locale: "es_ES",
+    locale: "ar",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Txema Albero — Software Engineer & Tech Lead",
-    description:
-      "Portfolio inmersivo con escena 3D interactiva. Next.js, React Three Fiber, GLSL.",
+    title: "Mohamed Adel — Front-end Developer",
+    description: "Web developer portfolio and selected projects by Mohamed Adel.",
   },
 };
 
@@ -54,7 +55,8 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="es"
+      lang="ar"
+      dir="rtl"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
@@ -63,20 +65,25 @@ export default function RootLayout({
             season + language — avoids a flash of the default values. */}
         <script dangerouslySetInnerHTML={{ __html: SEASON_BOOT_SCRIPT }} />
         <script dangerouslySetInnerHTML={{ __html: LANG_BOOT_SCRIPT }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: REDUCED_MOTION_BOOT_SCRIPT }}
+        />
       </head>
       <body
         className="min-h-full flex flex-col"
         suppressHydrationWarning
       >
-        <LanguageProvider>
-          <SeasonProvider>
-            <FrozenBackground />
-            <ScrollProgress />
-            {children}
-            <CustomCursor />
-            <MagneticTargets />
-          </SeasonProvider>
-        </LanguageProvider>
+        <ReducedMotionProvider>
+          <LanguageProvider>
+            <SeasonProvider>
+              <FrozenBackground />
+              <ScrollProgress />
+              {children}
+              <CustomCursor />
+              <MagneticTargets />
+            </SeasonProvider>
+          </LanguageProvider>
+        </ReducedMotionProvider>
       </body>
     </html>
   );

@@ -1,5 +1,3 @@
-import type { NextConfig } from "next";
-
 // Security headers applied to every response. Tuned for a public portfolio:
 //   - HSTS forces HTTPS on future visits (the reverse proxy / Traefik handles
 //     the actual TLS — this locks browsers in once they've seen one response).
@@ -25,7 +23,7 @@ const securityHeaders = [
   },
 ];
 
-const nextConfig: NextConfig = {
+const nextConfig = {
   // Emits a minimal server bundle at `.next/standalone/` so the Docker
   // runtime image can drop npm/node_modules entirely and just run
   // `node server.js`. Trims the final image to ~100 MB.
