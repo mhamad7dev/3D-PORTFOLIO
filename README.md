@@ -76,9 +76,8 @@ docker build -t mohamed-adel-portfolio .
 docker run -p 3000:3000 mohamed-adel-portfolio
 ```
 
-## التواصل
+## للتواصل او لأي مساعدة (For contact or any assistance)
 
-- GitHub: [mhamad7dev](https://github.com/mhamad7dev)
 - Instagram: [mhamad.adil.dev](https://www.instagram.com/mhamad.adil.dev/)
 - Telegram: [Mhamad7Dev](https://t.me/Mhamad7Dev)
 - Email: [mohamadinocraft12@gmail.com](mailto:mohamadinocraft12@gmail.com)
